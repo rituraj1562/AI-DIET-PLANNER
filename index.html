@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Diet Planner</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body data-theme="garden">
+    <main class="shell">
+      <section class="planner" aria-label="AI Diet Planner">
+        <aside class="panel controls">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">AI</div>
+            <div>
+              <h1>AI Diet Planner</h1>
+              <p>Personalized weekly nutrition planning</p>
+            </div>
+          </div>
+
+          <section class="account-card" aria-label="User account">
+            <div>
+              <span class="eyebrow">Profile</span>
+              <strong id="accountName">Guest user</strong>
+            </div>
+            <button id="resetBtn" class="text-button subtle" type="button">Reset</button>
+          </section>
+
+          <label class="theme-row">
+            Theme
+            <select id="themeSelect" aria-label="Theme">
+              <option value="garden">Garden</option>
+              <option value="ocean">Ocean</option>
+              <option value="berry">Berry</option>
+              <option value="sunrise">Sunrise</option>
+              <option value="graphite">Graphite</option>
+            </select>
+          </label>
+
+          <form id="profileForm" class="form">
+            <div class="field-grid two">
+              <label>
+                Name
+                <input id="name" type="text" value="Student User" autocomplete="name">
+              </label>
+              <label>
+                Email
+                <input id="email" type="email" value="student@example.com" autocomplete="email">
+              </label>
+            </div>
+
+            <div class="field-grid two">
+              <label>
+                Age
+                <input id="age" type="number" min="13" max="90" value="22">
+              </label>
+              <label>
+                Gender
+                <select id="gender">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field-grid two">
+              <label>
+                Height (cm)
+                <input id="height" type="number" min="120" max="230" value="172">
+              </label>
+              <label>
+                Weight (kg)
+                <input id="weight" type="number" min="35" max="180" value="72">
+              </label>
+            </div>
+
+            <label>
+              Goal
+              <div class="segmented" role="radiogroup" aria-label="Goal">
+                <input id="goalLoss" type="radio" name="goal" value="loss" checked>
+                <label for="goalLoss">Weight loss</label>
+                <input id="goalMaintain" type="radio" name="goal" value="maintain">
+                <label for="goalMaintain">Maintain</label>
+                <input id="goalGain" type="radio" name="goal" value="gain">
+                <label for="goalGain">Muscle gain</label>
+              </div>
+            </label>
+
+            <label>
+              Activity level
+              <select id="activity">
+                <option value="1.2">Sedentary</option>
+                <option value="1.375" selected>Lightly active</option>
+                <option value="1.55">Moderately active</option>
+                <option value="1.725">Very active</option>
+              </select>
+            </label>
+
+            <label>
+              Diet preference
+              <select id="diet">
+                <option value="vegetarian" selected>Vegetarian</option>
+                <option value="nonveg">Non-vegetarian</option>
+                <option value="vegan">Vegan</option>
+              </select>
+            </label>
+
+            <fieldset>
+              <legend>Health focus</legend>
+              <label class="check"><input type="checkbox" value="diabetes" name="condition"> Low sugar</label>
+              <label class="check"><input type="checkbox" value="hypertension" name="condition"> Low sodium</label>
+              <label class="check"><input type="checkbox" value="highProtein" name="condition" checked> High protein</label>
+            </fieldset>
+
+            <label>
+              Foods to avoid
+              <input id="avoid" type="text" placeholder="rice, peanut, milk">
+            </label>
+
+            <button class="primary" type="submit">Generate plan</button>
+            <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </aside>
+
+        <section class="workspace">
+          <div class="toolbar">
+            <div>
+              <p class="eyebrow">Today</p>
+              <h2 id="planTitle">Balanced weight loss plan</h2>
+            </div>
+            <div class="toolbar-actions">
+              <button id="shuffleBtn" class="icon-button" type="button" title="Refresh meals" aria-label="Refresh meals">↻</button>
+              <button id="printBtn" class="icon-button" type="button" title="Print plan" aria-label="Print plan">▣</button>
+            </div>
+          </div>
+
+          <div class="metrics" aria-label="Nutrition targets">
+            <div class="metric">
+              <span>Calories</span>
+              <strong id="calories">0</strong>
+            </div>
+            <div class="metric">
+              <span>Protein</span>
+              <strong id="protein">0g</strong>
+            </div>
+            <div class="metric">
+              <span>Carbs</span>
+              <strong id="carbs">0g</strong>
+            </div>
+            <div class="metric">
+              <span>Fat</span>
+              <strong id="fat">0g</strong>
+            </div>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel plan-panel">
+              <div class="section-head">
+                <h3>Weekly meal plan</h3>
+                <select id="daySelect" aria-label="Day">
+                  <option value="0">Monday</option>
+                  <option value="1">Tuesday</option>
+                  <option value="2">Wednesday</option>
+                  <option value="3">Thursday</option>
+                  <option value="4">Friday</option>
+                  <option value="5">Saturday</option>
+                  <option value="6">Sunday</option>
+                </select>
+              </div>
+              <p id="recommendationNote" class="insight"></p>
+              <div id="dayTotal" class="day-total">Daily meal total: 0 kcal</div>
+              <div id="mealList" class="meal-list"></div>
+              <div class="week-strip" id="weekStrip" aria-label="Weekly overview"></div>
+            </section>
+
+            <section class="side-stack">
+              <div class="panel">
+                <div class="section-head">
+                  <h3>Progress</h3>
+                  <span id="bmiBadge" class="badge">BMI</span>
+                </div>
+                <div class="progress-row">
+                  <span>Plan adherence</span>
+                  <strong id="adherenceText">78%</strong>
+                </div>
+                <input id="adherence" type="range" min="0" max="100" value="78">
+                <div class="field-grid two compact">
+                  <label>
+                    Current kg
+                    <input id="currentWeight" type="number" min="35" max="180" value="72">
+                  </label>
+                  <button id="logProgressBtn" class="primary secondary" type="button">Log</button>
+                </div>
+                <div class="mini-chart" id="miniChart" aria-label="Weekly progress chart"></div>
+                <ul id="historyList" class="history-list" aria-label="Progress history"></ul>
+              </div>
+
+              <div class="panel">
+                <div class="section-head">
+                  <div>
+                    <h3 id="groceryTitle">Weekly grocery list</h3>
+                    <p id="grocerySummary" class="panel-note">Based on all 7 days</p>
+                  </div>
+                  <div class="grocery-actions">
+                    <select id="groceryScope" aria-label="Grocery scope">
+                      <option value="week">Full week</option>
+                      <option value="day">This day</option>
+                    </select>
+                    <button id="copyBtn" class="text-button" type="button">Copy</button>
+                  </div>
+                </div>
+                <ul id="groceryList" class="grocery-list"></ul>
+              </div>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
